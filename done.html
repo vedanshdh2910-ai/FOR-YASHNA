@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025: Vedansh ❤️ Yashna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ff4d6d; --gold: #ffd700; --bg-dark: #1a0000; }
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+            background: radial-gradient(circle, #4a0000 0%, #1a0000 100%);
+            font-family: 'Quicksand', sans-serif; color: white; text-align: center;
+            transition: background 3s ease;
+        }
+
+        .mood-letter { background: linear-gradient(135deg, #2b0000 0%, #4a0000 100%) !important; }
+        #fw-canvas { position: absolute; top: 0; left: 0; z-index: 5; pointer-events: none; }
+
+        .bg-heart {
+            position: absolute; color: rgba(255, 77, 109, 0.4);
+            animation: floatUp linear infinite; z-index: 1; pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        #container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 100; width: 90%; max-width: 600px;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.8rem; margin-bottom: 10px; color: var(--accent); text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        
+        .btn {
+            padding: 15px 40px; font-size: 1.4rem; background: white; color: #4a0000;
+            border: none; border-radius: 50px; font-family: 'Dancing Script', cursive;
+            cursor: pointer; box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4); transition: 0.3s;
+            z-index: 1001; position: relative;
+        }
+        .btn:hover { transform: scale(1.05); background: var(--accent); color: white; box-shadow: 0 0 20px var(--accent); }
+
+        #love-letter {
+            background: #fff5f7; 
+            color: #330000; 
+            padding: 40px; 
+            border-radius: 5px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.85rem; 
+            text-align: left;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.6); 
+            max-height: 480px; 
+            overflow-y: auto; 
+            line-height: 1.4;
+            border-left: 6px solid var(--accent);
+        }
+
+        .ultimate-love {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5rem;
+            color: white;
+            text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+            animation: ultimatePulse 1.5s infinite alternate;
+        }
+        @keyframes ultimatePulse {
+            from { transform: scale(1); text-shadow: 0 0 20px var(--accent); }
+            to { transform: scale(1.15); text-shadow: 0 0 50px var(--accent), 0 0 30px #fff; }
+        }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 2s forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .pulse { animation: pulseAnim 2s infinite; }
+        @keyframes pulseAnim { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body id="main-body">
+
+    <audio id="bg-music" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/07/Rainy-Day-Piano-Version.mp3" type="audio/mpeg">
+    </audio>
+
+    <canvas id="fw-canvas"></canvas>
+
+    <div id="container">
+        <div id="screen-1">
+            <h1 class="pulse">Hi Yashna...</h1>
+            <p id="intro-text">Vedansh here. I couldn't let 2025 start without showing you something.</p>
+            <button class="btn" id="start-btn" onclick="prepareShow()">Open My Heart ❤️</button>
+        </div>
+
+        <div id="screen-2" class="hidden">
+            <h1 id="slide-title"></h1>
+            <p id="slide-text" style="font-size: 1.8rem; font-style: italic;"></p>
+        </div>
+
+        <div id="screen-3" class="hidden">
+            <h1 style="font-size: 4.5rem; text-shadow: 0 0 20px var(--accent);">Happy New Year, Yashna!</h1>
+            <p>The girl who stole my heart without even meeting me yet ❤️</p>
+            <button class="btn" onclick="showReasons()" style="margin-top:20px;">10 Secrets About You...</button>
+        </div>
+
+        <div id="screen-4" class="hidden">
+            <h1>Why I Love You</h1>
+            <div id="reason-box" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 25px; border-radius: 20px; min-height: 120px; display: flex; align-items: center; justify-content: center;">
+                <div id="reason-text" style="font-size: 1.6rem;"></div>
+            </div>
+            <button id="reason-btn" class="btn hidden" onclick="nextReason()">Next Reason ❤️</button>
+        </div>
+
+        <div id="screen-5" class="hidden">
+            <div id="love-letter">
+                <p>My Dearest Yashna,</p>
+                <p>As we step into 2025, I find myself closing my eyes and trying to imagine what it will feel like the very moment you are finally standing in front of me. It’s a beautiful kind of ache—knowing someone so deeply through a screen, yet never having felt the warmth of your hand in mine.</p>
+                <p>I know I tease you all the time—about being a little "shortie," about your dramatic sighs, or how you pretend to be tough when you’re actually the sweetest, most delicate person I’ve ever known. But the truth is, Yashna, every single joke is just a way for me to handle how much I actually adore you. Even from a distance, you’ve managed to become the absolute best part of my day.</p>
+                <p>It’s crazy how I can fall for someone I haven't even met yet, but you made it so effortless. I love the way you talk, the way you care for the smallest things, and even the way you get annoyed at my silliness. You aren't just a girl I talk to; you are the girl I've started building my entire world around.</p>
+                <p>In 2025, my biggest wish isn't for anything material—it's for that one second when the distance finally disappears. I want to see your smile without a camera in the way, and I want to prove to you that everything I've said is even more real in person. Get ready, because this is the year Vedansh finally gets to hold his girl.</p>
+                <p>Thank you for being mine, even from miles away. You’re worth every second of the wait, and I love you more than these words can ever say.</p>
+                <p style="text-align: right;"><b>With all my heart, <br> Your man, Vedansh ❤️</b></p>
+            </div>
+            <button class="btn" onclick="showFinalSurprise()" style="margin-top:20px;">One last thing... 🎁</button>
+        </div>
+
+        <div id="screen-6" class="hidden">
+            <div style="background: rgba(255, 215, 0, 0.1); border: 3px solid var(--gold); padding: 40px; border-radius: 20px; box-shadow: 0 0 30px var(--gold);">
+                <h1 style="color:var(--gold); font-size: 2.5rem;">The Best Girlfriend Award 2025</h1>
+                <p style="font-size: 1.5rem;">To <b>Yashna</b>: The most precious girl in Vedansh's world.</p>
+                <div style="font-size: 4rem;">🏆💍❤️</div>
+            </div>
+            <button class="btn" onclick="showUltimateLove()" style="margin-top:30px;">The Absolute Truth... ❤️</button>
+        </div>
+
+        <div id="screen-7" class="hidden">
+            <div class="ultimate-love">I Love You!</div>
+            <h2 style="font-family: 'Dancing Script'; font-size: 3rem; margin-top: 20px; color: white;">My Love Forever ❤️</h2>
+            <p style="font-size: 1.2rem; opacity: 0.8; font-style: italic;">"From 2025 and into eternity."</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('fw-canvas');
+        const ctx = canvas.getContext('2d');
+        const music = document.getElementById('bg-music');
+        let particles = [];
+        
+        const slides = [
+            { t: "Wait...", p: "Before 2024 is gone forever..." },
+            { t: "Yashna", p: "I need you to know how much I adore you." },
+            { t: "Even from afar", p: "You are the only one I want." }
+        ];
+
+        const reasons = [
+            "The way your voice sounds through my phone is my favorite melody.",
+            "Because you make me blush with a single text.",
+            "I love how we can talk for hours and it feels like minutes.",
+            "Your 'angry' face in selfies is actually the cutest thing ever.",
+            "Because even though we haven't met, you've seen the real Vedansh.",
+            "The way you tease me back—I know you love it!",
+            "Because I've already planned our first date a thousand times.",
+            "I love how you care for me even when you're miles away.",
+            "Because you're the first person I want to tell everything to.",
+            "And most importantly... because you're Yashna, and you're mine."
+        ];
+
+        let sIdx = 0, rIdx = 0;
+
+        function typeWriter(text, elementId, speed = 50, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) { callback(); }
+            }
+            type();
+        }
+
+        function prepareShow() {
+            // Heart-warming melody starts here
+            music.volume = 0.5;
+            music.play();
+            
+            document.getElementById('start-btn').classList.add('hidden');
+            document.getElementById('intro-text').innerText = "Opening my heart... ❤️";
+            
+            setTimeout(startShow, 2000);
+        }
+
+        function startShow() {
+            document.getElementById('screen-1').style.display = 'none';
+            document.getElementById('screen-2').classList.remove('hidden');
+            playSlides();
+        }
+
+        function playSlides() {
+            if (sIdx < slides.length) {
+                document.getElementById('slide-title').innerText = slides[sIdx].t;
+                document.getElementById('slide-text').innerText = slides[sIdx].p;
+                sIdx++;
+                setTimeout(playSlides, 2700);
+            } else {
+                document.getElementById('screen-2').style.display = 'none';
+                document.getElementById('screen-3').classList.remove('hidden');
+                document.getElementById('screen-3').classList.add('fade-in');
+                drawFireworks();
+                setInterval(() => createFirework(Math.random()*canvas.width, Math.random()*canvas.height), 700);
+            }
+        }
+
+        function showReasons() {
+            document.getElementById('screen-3').style.display = 'none';
+            document.getElementById('screen-4').classList.remove('hidden');
+            nextReason();
+        }
+
+        function nextReason() {
+            if (rIdx < reasons.length) {
+                document.getElementById('reason-btn').classList.add('hidden');
+                typeWriter(reasons[rIdx], 'reason-text', 40, () => {
+                    document.getElementById('reason-btn').classList.remove('hidden');
+                    rIdx++;
+                    if(rIdx === 10) document.getElementById('reason-btn').innerText = "Read my letter ❤️";
+                });
+            } else {
+                document.getElementById('main-body').classList.add('mood-letter');
+                document.getElementById('screen-4').style.display = 'none';
+                document.getElementById('screen-5').classList.remove('hidden');
+            }
+        }
+
+        function showFinalSurprise() {
+            document.getElementById('screen-5').style.display = 'none';
+            document.getElementById('screen-6').classList.remove('hidden');
+        }
+
+        function showUltimateLove() {
+            document.getElementById('screen-6').style.display = 'none';
+            document.getElementById('screen-7').classList.remove('hidden');
+            document.getElementById('screen-7').classList.add('fade-in');
+            setInterval(() => createFirework(Math.random()*canvas.width, Math.random()*canvas.height), 200);
+        }
+
+        // --- Visual Effects ---
+        function createFirework(x, y) {
+            for (let i = 0; i < 40; i++) {
+                particles.push({
+                    x, y, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10,
+                    color: `hsl(${Math.random() * 360}, 100%, 70%)`, alpha: 1
+                });
+            }
+        }
+        function drawFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.vx; p.y += p.vy; p.alpha -= 0.015;
+                ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
+                ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+                if (p.alpha <= 0) particles.splice(i, 1);
+            });
+            requestAnimationFrame(drawFireworks);
+        }
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.classList.add('bg-heart');
+            h.innerHTML = "❤️";
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }, 400);
+    </script>
+</body>
+</html>
